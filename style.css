@@ -245,7 +245,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Stats strip */
 .stats { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg-2); }
-.stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; }
+.stats__grid { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
 .stats__grid div { padding: 1.75rem 1.5rem; border-left: 1px solid var(--border); }
 .stats__grid div:first-child { border-left: 0; padding-left: 0; }
 .stats__grid dt { color: var(--muted); font-size: .9rem; }
@@ -274,8 +274,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .terminal__body { min-height: 0; font-size: .8rem; }
 }
 @media (max-width: 800px) {
-  .stats__grid { grid-template-columns: repeat(2, 1fr); }
-  .stats__grid div:nth-child(3) { border-left: 0; padding-left: 0; }
   .stats__grid div { padding: 1.25rem 1rem; }
   .projects { grid-template-columns: 1fr; }
 }
