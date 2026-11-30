@@ -5,13 +5,41 @@
    ========================================================= */
 
 const PROJECTS = [
-  // {
-  //   title: 'Project name',
-  //   description: 'One or two sentences on what it does and why it is useful.',
-  //   tech: ['C', 'Python'],
-  //   repo: 'https://github.com/moody-rohy/your-repo',
-  //   demo: ''
-  // },
+  {
+    title: 'Hospital Management System',
+    description: 'Team project in ANSI C. I built the Patient module: appointment booking, payments and complaint management.',
+    tech: ['C', 'Team project'],
+    repo: '',
+    demo: ''
+  },
+  {
+    title: 'FixIT AI Chatbot',
+    description: 'Support chatbot on Botpress combining rule-based knowledge representation with OpenAI integration.',
+    tech: ['Botpress', 'OpenAI', 'AI'],
+    repo: '',
+    demo: ''
+  },
+  {
+    title: 'Custom TradingView Indicators',
+    description: 'Trading indicators written in Pine Script v6, plus an open-source indicator ported to FXReplay\'s JavaScript scripting environment.',
+    tech: ['Pine Script', 'JavaScript', 'Trading'],
+    repo: '',
+    demo: ''
+  },
+  {
+    title: 'Assembly Shape Generator',
+    description: 'Team project: a shape generator written in NASM x86-64 assembly, with a comparative technical report.',
+    tech: ['x86-64 Assembly', 'NASM'],
+    repo: '',
+    demo: ''
+  },
+  {
+    title: 'Personal Portfolio Website',
+    description: 'This site. Responsive, dark/light themed and framework-free, hosted on GitHub Pages.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    repo: 'https://github.com/moody-rohy/moody-rohy.github.io',
+    demo: 'https://moody-rohy.github.io'
+  },
 ];
 
 /* Shown when PROJECTS is empty, or alongside it as "in progress" cards */
@@ -34,10 +62,10 @@ const IN_PROGRESS = [
 ];
 
 const SKILLS = {
-  'Languages': ['C', 'Python', 'Java', 'SQL', 'HTML', 'CSS', 'JavaScript'],
+  'Languages': ['C', 'Python', 'Java', 'SQL', 'x86-64 Assembly', 'Pine Script', 'HTML', 'CSS', 'JavaScript'],
   'Concepts': ['OOP', 'Data analysis', 'Databases & data modelling', 'Systems analysis & design (UML)', 'Software development methods', 'AI fundamentals'],
   'Systems & networking': ['Linux', 'System administration', 'Computer networking', 'Operating systems'],
-  'Business systems & tools': ['SAP S/4HANA (MM)', 'Integrated business processes', 'Git', 'GitHub']
+  'Business systems & tools': ['SAP S/4HANA (MM)', 'Integrated business processes', 'Git', 'GitHub', 'Botpress', 'TradingView']
 };
 
 const COURSEWORK = {
