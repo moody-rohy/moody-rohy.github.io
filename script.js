@@ -6,6 +6,14 @@
 
 const PROJECTS = [
   {
+    title: 'OrderBot',
+    description: 'Solo product: a chat ordering bot for Malaysian food shops. Customers order on Telegram in English or Bahasa Melayu, and owners see every order live on a web dashboard, move it to Preparing or Ready, and the customer is messaged automatically. Multi-tenant, so one deployment serves many shops, with 40+ automated tests.',
+    tech: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Telegram Bot API', 'Playwright'],
+    featured: true,
+    repo: 'https://github.com/moody-rohy/orderbot',
+    demo: 'https://orderbot-phi.vercel.app'
+  },
+  {
     title: 'SlideCram',
     description: 'Solo AI web app that turns lecture slide PDFs into exam-ready flashcards using RAG over pgvector embeddings, with every card linked to its source slide and exports to Cram.com and Anki.',
     tech: ['Next.js', 'TypeScript', 'Gemini API', 'RAG', 'pgvector'],
@@ -60,10 +68,10 @@ const PROJECTS = [
 ];
 
 const SKILLS = {
-  'Languages': ['C', 'Python', 'Java', 'SQL', 'x86-64 Assembly', 'HTML', 'CSS', 'JavaScript'],
+  'Languages': ['C', 'Python', 'Java', 'TypeScript', 'SQL', 'x86-64 Assembly', 'HTML', 'CSS', 'JavaScript'],
   'Computer science': ['Object-oriented programming', 'Data analysis', 'Databases & data modelling', 'Systems analysis & design (UML)', 'Software development methods', 'Artificial intelligence'],
   'Systems & networking': ['Linux', 'System administration', 'Computer networking', 'Operating systems'],
-  'Tools & platforms': ['Git', 'GitHub', 'SAP S/4HANA', 'Botpress', 'VS Code', 'PyCharm', 'Cisco Packet Tracer', 'VirtualBox']
+  'Tools & platforms': ['Git', 'GitHub', 'Next.js', 'React', 'Supabase', 'Vercel', 'Vitest', 'Playwright', 'SAP S/4HANA', 'Botpress', 'VS Code', 'PyCharm', 'Cisco Packet Tracer', 'VirtualBox']
 };
 
 const CURRENT_COURSES = ['Object Oriented Development with Java', 'Programming for Data Analysis', 'System and Network Administration', 'System Development Methods', 'Integrated Business Processes with SAP ERP', 'Innovation Process'];
@@ -73,10 +81,10 @@ const TERMINAL = [
   ['$ ', 'whoami'],
   ['', 'Mohamed Dewidar, BSc Computer Science @ APU (2028)'],
   ['$ ', 'cat skills.txt'],
-  ['', 'C  Python  Java  SQL  x86-64 asm'],
+  ['', 'C  Python  Java  TypeScript  SQL  x86-64 asm'],
   ['$ ', 'ls projects/'],
-  ['', 'hospital-system/  fixit-chatbot/  shape-gen-asm/'],
-  ['', 'sap-procurement/  sad-case-study/  portfolio/'],
+  ['', 'orderbot/  slidecram/  hospital-system/  fixit-chatbot/'],
+  ['', 'shape-gen-asm/  sap-procurement/  portfolio/'],
   ['$ ', 'echo $STATUS'],
   ['', 'Open to internships & freelance work']
 ];
