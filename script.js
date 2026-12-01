@@ -15,11 +15,19 @@ const PROJECTS = [
   },
   {
     title: 'SlideCram',
-    description: 'Solo AI web app that turns lecture slide PDFs into exam-ready flashcards using RAG over pgvector embeddings, with every card linked to its source slide and exports to Cram.com and Anki.',
+    description: 'Solo AI web app that turns lecture slide PDFs into exam-ready flashcards using RAG over pgvector embeddings, with every card linked to its source slide. Includes spaced-repetition study modes, offline support and exports to Anki and Quizlet.',
     tech: ['Next.js', 'TypeScript', 'Gemini API', 'RAG', 'pgvector'],
     featured: true,
     repo: 'https://github.com/moody-rohy/slidecram',
     demo: 'https://slidecram.vercel.app'
+  },
+  {
+    title: 'Barbershop Booking Website',
+    description: 'Solo freelance-style project: online booking and an owner admin panel for small appointment businesses. Customers pick a service, barber and time; owners manage schedules, walk-ins, closures and stats. The database itself blocks double bookings with a PostgreSQL exclusion constraint.',
+    tech: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
+    featured: true,
+    repo: '',
+    demo: 'https://barbershop-booking-sand.vercel.app'
   },
   {
     title: 'Hospital Management System',
@@ -83,8 +91,8 @@ const TERMINAL = [
   ['$ ', 'cat skills.txt'],
   ['', 'C  Python  Java  TypeScript  SQL  x86-64 asm'],
   ['$ ', 'ls projects/'],
-  ['', 'orderbot/  slidecram/  hospital-system/  fixit-chatbot/'],
-  ['', 'shape-gen-asm/  sap-procurement/  portfolio/'],
+  ['', 'orderbot/  slidecram/  booking-site/  hospital-system/'],
+  ['', 'fixit-chatbot/  shape-gen-asm/  sap-procurement/'],
   ['$ ', 'echo $STATUS'],
   ['', 'Open to internships & freelance work']
 ];
