@@ -6,6 +6,14 @@
 
 const PROJECTS = [
   {
+    title: 'SlideCram',
+    description: 'Solo AI web app that turns lecture slide PDFs into exam-ready flashcards using RAG over pgvector embeddings, with every card linked to its source slide and exports to Cram.com and Anki.',
+    tech: ['Next.js', 'TypeScript', 'Gemini API', 'RAG', 'pgvector'],
+    featured: true,
+    repo: 'https://github.com/moody-rohy/slidecram',
+    demo: 'https://slidecram.vercel.app'
+  },
+  {
     title: 'Hospital Management System',
     description: 'Team project in ANSI C. I built the Patient module: appointment booking, payments and complaint management.',
     tech: ['C', 'ANSI C', 'Team project'],
