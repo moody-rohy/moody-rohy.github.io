@@ -23,7 +23,7 @@ const PROJECTS = [
   },
   {
     title: 'Barbershop Booking Website',
-    description: 'Solo freelance-style project: online booking and an owner admin panel for small appointment businesses. Customers pick a service, barber and time; owners manage schedules, walk-ins, closures and stats. The database itself blocks double bookings with a PostgreSQL exclusion constraint.',
+    description: 'Solo project: online booking and an owner admin panel for small appointment businesses. Customers pick a service, barber and time; owners manage schedules, walk-ins, closures and stats. The database itself blocks double bookings with a PostgreSQL exclusion constraint.',
     tech: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
     featured: true,
     repo: '',
