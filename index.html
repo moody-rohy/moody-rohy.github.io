@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=20">
   <script>
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -36,6 +36,7 @@
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#education">Education</a></li>
+          <li><a href="#certifications">Certifications</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -142,10 +143,50 @@
       </div>
     </section>
 
+    <!-- CERTIFICATIONS -->
+    <section class="section reveal" id="certifications">
+      <div class="container">
+        <h2 class="section__title"><span class="mono accent">05.</span> Certifications</h2>
+        <p class="certs__intro">Claude Academy (Anthropic), December 2026. Each badge links to its official verification page.</p>
+        <div class="certs">
+          <a class="card cert" href="https://academy.claude.com/verify/e3272b215efcb320da6a2cab1f39ffbe" target="_blank" rel="noopener">
+            <img src="assets/certs/claude-code-101.jpg" alt="Claude Code 101 completion badge" width="480" height="328" loading="lazy">
+            <h3>Claude Code 101</h3>
+            <p>Using Claude Code day to day: setup, context and everyday coding workflows.</p>
+            <span class="cert__verify">Verify badge</span>
+          </a>
+          <a class="card cert" href="https://academy.claude.com/verify/10ca9070615ceb56f2cbe2cd7aaeaf5c" target="_blank" rel="noopener">
+            <img src="assets/certs/claude-code-in-action.jpg" alt="Claude Code in Action completion badge" width="480" height="328" loading="lazy">
+            <h3>Claude Code in Action</h3>
+            <p>Longer unattended runs with hooks, custom commands and CI integration.</p>
+            <span class="cert__verify">Verify badge</span>
+          </a>
+          <a class="card cert" href="https://academy.claude.com/verify/ce720c88d48c117f88942a9ada3a8610" target="_blank" rel="noopener">
+            <img src="assets/certs/introduction-to-mcp.jpg" alt="Introduction to Model Context Protocol completion badge" width="480" height="328" loading="lazy">
+            <h3>Introduction to Model Context Protocol</h3>
+            <p>Building MCP servers and clients in Python to connect AI to tools and data.</p>
+            <span class="cert__verify">Verify badge</span>
+          </a>
+          <a class="card cert" href="https://academy.claude.com/verify/56846edff1b970904fb7784625d15917" target="_blank" rel="noopener">
+            <img src="assets/certs/introduction-to-evals.jpg" alt="Introduction to Evals completion badge" width="480" height="328" loading="lazy">
+            <h3>Introduction to Evals</h3>
+            <p>Testing prompts with real test cases, code-based checks and LLM judges.</p>
+            <span class="cert__verify">Verify badge</span>
+          </a>
+          <a class="card cert" href="https://academy.claude.com/verify/6c26a23c0292269364bb66406425cbde" target="_blank" rel="noopener">
+            <img src="assets/certs/human-agent-teams.jpg" alt="Building Effective Human-Agent Teams completion badge" width="480" height="328" loading="lazy">
+            <h3>Building Effective Human-Agent Teams</h3>
+            <p>Working alongside a shared AI agent as part of a team.</p>
+            <span class="cert__verify">Verify badge</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTACT -->
     <section class="section reveal" id="contact">
       <div class="container contact">
-        <h2 class="section__title"><span class="mono accent">05.</span> Get in touch</h2>
+        <h2 class="section__title"><span class="mono accent">06.</span> Get in touch</h2>
         <p class="contact__text">Got a project, a freelance task or an internship? I reply fast. Email is the best way to reach me.</p>
         <a class="btn btn--primary btn--lg" href="mailto:moody.dewidar@gmail.com">moody.dewidar@gmail.com</a>
         <p class="contact__cv"><a href="assets/resume.pdf" download>Or download my CV (PDF)</a></p>
@@ -163,6 +204,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>
