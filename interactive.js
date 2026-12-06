@@ -304,6 +304,7 @@
       if (frame < total) requestAnimationFrame(tick); else el.textContent = target;
     };
     requestAnimationFrame(tick);
+    setTimeout(() => { frame = total; el.textContent = target; }, 2000); // never leave it scrambled (e.g. background tab)
   })();
 
   /* ---------- Rotating role ---------- */
