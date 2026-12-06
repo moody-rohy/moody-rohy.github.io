@@ -19,13 +19,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=31">
   <script>
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <header class="nav" id="top">
     <div class="container nav__inner">
@@ -41,6 +42,10 @@
         </ul>
       </nav>
       <div class="nav__actions">
+        <button class="kbd-btn" id="paletteBtn" type="button" aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="kbd-btn__label">Search</span><kbd><span class="kbd-mod">Ctrl</span>K</kbd>
+        </button>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme">
           <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -55,14 +60,16 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <div class="container hero__grid">
         <div>
           <p class="mono hero__eyebrow"><span class="dot" aria-hidden="true"></span> Open to internships &amp; freelance work in Kuala Lumpur</p>
-          <h1 class="hero__title">Hi, I'm <span class="accent">Mohamed Dewidar</span>.</h1>
+          <h1 class="hero__title">Hi, I'm <span class="accent" id="heroName" data-text="Mohamed Dewidar">Mohamed Dewidar</span>.</h1>
+          <p class="hero__role mono" aria-label="I build full-stack web apps, AI tools and systems in C and assembly"><span aria-hidden="true">I build <span class="hero__role-word" id="roleWord">full-stack web apps</span><span class="hero__role-caret"></span></span></p>
           <p class="hero__tagline">Computer Science student at APU. I build software from low-level C and assembly up to full-stack web apps and AI.</p>
           <div class="hero__cta">
-            <a href="#projects" class="btn btn--primary">View projects</a>
-            <a href="#contact" class="btn btn--ghost">Contact me</a>
+            <a href="#projects" class="btn btn--primary magnetic">View projects</a>
+            <a href="#contact" class="btn btn--ghost magnetic">Contact me</a>
             <a href="assets/resume.pdf" class="btn btn--ghost" download>Download CV</a>
           </div>
           <ul class="hero__social" aria-label="Social links">
@@ -120,6 +127,8 @@
     <section class="section reveal" id="projects">
       <div class="container">
         <h2 class="section__title"><span class="mono accent">03.</span> Projects</h2>
+        <div class="filters" id="projectFilters" role="group" aria-label="Filter projects"></div>
+        <p class="filter-status" id="filterStatus" role="status" aria-live="polite"></p>
         <div class="projects" id="projectsGrid"></div>
         <p class="projects__more"><a href="https://github.com/moody-rohy?tab=repositories" target="_blank" rel="noopener">See everything on GitHub →</a></p>
       </div>
@@ -276,6 +285,36 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20"></script>
+  <!-- Project details -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__panel">
+      <button class="icon-btn modal__close" id="modalClose" type="button" aria-label="Close project details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="mono accent modal__kind" id="modalKind"></p>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <div class="tags" id="modalTags"></div>
+      <div class="modal__links" id="modalLinks"></div>
+    </div>
+  </div>
+
+  <!-- Command palette -->
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="palette__panel">
+      <div class="palette__search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="paletteInput" type="text" placeholder="Jump to a section, project or action…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette__list" id="paletteList" role="listbox"></ul>
+      <p class="palette__foot mono"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open <kbd>Esc</kbd> close</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=30"></script>
+  <script src="interactive.js?v=31"></script>
 </body>
 </html>

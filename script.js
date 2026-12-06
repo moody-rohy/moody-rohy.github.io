@@ -2,11 +2,13 @@
    EDIT YOUR CONTENT HERE
    To add a project: copy one { ... } block into PROJECTS,
    fill it in, save, commit. Leave demo: '' if there's no live demo.
+   category is one of: web, ai, systems, business (used by the filter buttons)
    ========================================================= */
 
 const PROJECTS = [
   {
     title: 'OrderBot',
+    category: 'web',
     description: 'Solo product: a chat ordering bot for Malaysian food shops. Customers order on Telegram in English or Bahasa Melayu, and owners see every order live on a web dashboard, move it to Preparing or Ready, and the customer is messaged automatically. Multi-tenant, so one deployment serves many shops, with 40+ automated tests.',
     tech: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Telegram Bot API', 'Playwright'],
     featured: true,
@@ -15,6 +17,7 @@ const PROJECTS = [
   },
   {
     title: 'SlideCram',
+    category: 'ai',
     description: 'Solo AI web app that turns lecture slide PDFs into exam-ready flashcards using RAG over pgvector embeddings, with every card linked to its source slide. Includes spaced-repetition study modes, offline support and exports to Anki and Quizlet.',
     tech: ['Next.js', 'TypeScript', 'Gemini API', 'RAG', 'pgvector'],
     featured: true,
@@ -23,6 +26,7 @@ const PROJECTS = [
   },
   {
     title: 'Barbershop Booking Website',
+    category: 'web',
     description: 'Solo project: online booking and an owner admin panel for small appointment businesses. Customers pick a service, barber and time; owners manage schedules, walk-ins, closures and stats. The database itself blocks double bookings with a PostgreSQL exclusion constraint.',
     tech: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
     featured: true,
@@ -31,6 +35,7 @@ const PROJECTS = [
   },
   {
     title: 'Hospital Management System',
+    category: 'systems',
     description: 'Team project in ANSI C. I built the Patient module: appointment booking, payments and complaint management.',
     tech: ['C', 'ANSI C', 'Team project'],
     featured: true,
@@ -39,6 +44,7 @@ const PROJECTS = [
   },
   {
     title: 'FixIT AI Chatbot',
+    category: 'ai',
     description: 'Support chatbot on Botpress combining rule-based knowledge representation with OpenAI integration.',
     tech: ['Botpress', 'OpenAI', 'AI'],
     featured: true,
@@ -47,6 +53,7 @@ const PROJECTS = [
   },
   {
     title: 'Assembly Shape Generator',
+    category: 'systems',
     description: 'Team project: a shape generator written in NASM x86-64 assembly, plus the comparative report I wrote for it.',
     tech: ['x86-64 Assembly', 'NASM'],
     repo: '',
@@ -54,6 +61,7 @@ const PROJECTS = [
   },
   {
     title: 'SAP S/4HANA Procurement Cases',
+    category: 'business',
     description: 'Ran Materials Management procurement processes in SAP S/4HANA for the Global Bike case company, from quotations to purchase orders.',
     tech: ['SAP S/4HANA', 'ERP', 'Materials Management'],
     repo: '',
@@ -61,6 +69,7 @@ const PROJECTS = [
   },
   {
     title: 'Systems Analysis & Design Case Study',
+    category: 'business',
     description: 'Requirements analysis and system models for a retail business scenario.',
     tech: ['UML', 'Requirements analysis'],
     repo: '',
@@ -68,6 +77,7 @@ const PROJECTS = [
   },
   {
     title: 'Personal Portfolio Website',
+    category: 'web',
     description: 'This site. Responsive, dark/light themed and built without frameworks, hosted on GitHub Pages.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     repo: 'https://github.com/moody-rohy/moody-rohy.github.io',
@@ -119,7 +129,7 @@ function renderSkills() {
 
 function renderProjects() {
   document.getElementById('projectsGrid').innerHTML = PROJECTS.map((p) => `
-    <article class="card project${p.featured ? ' project--featured' : ''}">
+    <article class="card project${p.featured ? ' project--featured' : ''}" data-index="${PROJECTS.indexOf(p)}" data-category="${esc(p.category || '')}" data-tech="${esc(p.tech.join('|').toLowerCase())}" tabindex="0" role="button" aria-label="${esc(p.title)}: open details">
       <div class="project__top">${folderIcon}
         <div class="project__links">
           ${p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener" aria-label="${esc(p.title)} source code on GitHub">Code</a>` : ''}
@@ -127,19 +137,20 @@ function renderProjects() {
         </div>
       </div>
       <h3>${esc(p.title)}</h3>
-      <p>${esc(p.description)}</p>
+      <p class="project__desc">${esc(p.description)}</p>
       ${tags(p.tech)}
+      <span class="project__more">View details</span>
     </article>`).join('');
 }
 
 function renderTerminal() {
   const el = document.getElementById('terminal');
   const line = ([prompt, text]) => (prompt ? `<span class="t-prompt">${esc(prompt)}</span><span class="t-cmd">${esc(text)}</span>` : `<span class="t-out">${esc(text)}</span>`);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.innerHTML = TERMINAL.map(line).join('\n'); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.innerHTML = TERMINAL.map(line).join('\n'); setTimeout(() => document.dispatchEvent(new CustomEvent('intro-done')), 0); return; }
   const done = []; let i = 0;
   const caret = '<span class="t-caret"></span>';
   const next = () => {
-    if (i >= TERMINAL.length) { el.innerHTML = done.join('\n') + '\n<span class="t-prompt">$ </span>' + caret; return; }
+    if (i >= TERMINAL.length) { el.innerHTML = done.join('\n'); document.dispatchEvent(new CustomEvent('intro-done')); return; }
     const l = TERMINAL[i++];
     if (!l[0]) { done.push(line(l)); el.innerHTML = done.join('\n'); setTimeout(next, 160); return; }
     let k = 0;
