@@ -389,6 +389,9 @@
     if (kPos === konami.length) { kPos = 0; matrix(); toast('Cheat code accepted. Welcome to the matrix.'); }
   });
 
+  /* shared with mascot.js */
+  window.portfolio = { openProject, go, copyEmail, applyFilter, toggleTheme, replayIntro: () => replayIntro() };
+
   /* ---------- Interactive terminal ---------- */
   const term = $('#terminal');
   const box = $('.terminal');
