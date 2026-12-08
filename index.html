@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html class="intro-on" lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mohamed Dewidar | Computer Science Student &amp; Developer</title>
   <meta name="description" content="Portfolio of Mohamed (Moody) Dewidar, a Computer Science student at APU Kuala Lumpur building software in C, Python, Java, TypeScript and assembly. Open to internships and freelance work.">
   <meta name="author" content="Mohamed Dewidar">
-  <meta name="theme-color" content="#0b0f17">
+  <meta name="theme-color" content="#0d0a1a">
   <link rel="canonical" href="https://moody-rohy.github.io/">
 
   <meta property="og:type" content="website">
@@ -27,12 +27,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="style.css?v=50">
   <script>
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <canvas></canvas>
+    <button class="intro__skip" type="button" tabindex="-1">Skip intro</button>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -413,6 +417,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js?v=30"></script>
-  <script src="interactive.js?v=32"></script>
+  <script src="interactive.js?v=50"></script>
+  <script src="intro.js?v=50"></script>
 </body>
 </html>

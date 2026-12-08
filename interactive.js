@@ -32,6 +32,7 @@
     catch (e) { toast(EMAIL); }
   };
   const toggleTheme = () => $('#themeToggle').click();
+  const replayIntro = () => { try { sessionStorage.removeItem('introSeen'); } catch (e) {} location.reload(); };
   const go = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
@@ -159,7 +160,7 @@
     const ctx = canvas.getContext('2d');
     const hero = canvas.parentElement;
     let w, h, dpr, pts = [], mouse = { x: -9999, y: -9999 }, running = true, raf;
-    const accent = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#4ade80';
+    const accent = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#a78bfa';
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = hero.clientWidth; h = hero.clientHeight;
@@ -171,7 +172,7 @@
     }
     function hexToRgb(c) {
       const m = c.replace('#', '').match(/.{2}/g);
-      return m ? m.map((v) => parseInt(v, 16)).join(',') : '74,222,128';
+      return m ? m.map((v) => parseInt(v, 16)).join(',') : '167,139,250';
     }
     function frame() {
       if (!running) return;
@@ -244,6 +245,7 @@
     { group: 'Actions', label: 'Download CV (PDF)', run: () => { location.href = LINKS.cv; } },
     { group: 'Actions', label: 'Copy email address', run: copyEmail },
     { group: 'Actions', label: 'Switch light / dark theme', run: toggleTheme },
+    { group: 'Actions', label: 'Replay intro animation', run: () => replayIntro() },
     { group: 'Actions', label: 'Open GitHub profile', run: () => open(LINKS.github, '_blank', 'noopener') },
     { group: 'Actions', label: 'Open LinkedIn', run: () => open(LINKS.linkedin, '_blank', 'noopener') },
     { group: 'Actions', label: 'Use the terminal', run: () => { go('top'); setTimeout(() => $('#termInput') && $('#termInput').focus(), reduced ? 0 : 400); } }
@@ -370,7 +372,7 @@
     let raf;
     const draw = () => {
       ctx.fillStyle = 'rgba(10,14,20,.16)'; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#4ade80'; ctx.font = fs + 'px JetBrains Mono, monospace';
+      ctx.fillStyle = '#a78bfa'; ctx.font = fs + 'px JetBrains Mono, monospace';
       drops.forEach((d, i) => {
         ctx.fillText(chars[(Math.random() * chars.length) | 0], i * fs, d * fs);
         drops[i] = d * fs > h && Math.random() > .97 ? 0 : d + 1;
@@ -403,6 +405,7 @@
       '  certs        certifications',
       '  contact      how to reach me',
       '  cv           download my CV',
+      '  intro        replay the opening animation',
       '  github       open my GitHub',
       '  theme        switch light / dark',
       '  clear        clear the screen',
@@ -434,6 +437,7 @@
     sudo: (arg) => (/hire/.test(arg || '') ? ['[sudo] password for recruiter: ********', 'Access granted. Starting interview…', `Just email me at ${EMAIL} :)`] : ['Nice try. This incident will be reported.']),
     'hire-me': () => COMMANDS.sudo('hire'),
     exit: () => ['There is no escape. Try "contact" instead.'],
+    intro: () => { setTimeout(replayIntro, 300); return ['Replaying the intro…']; },
     matrix: () => { if (reduced) return ['The matrix is resting (reduced motion is on).']; matrix(); return ['Wake up, recruiter…', 'Follow the white rabbit: type "contact".']; },
     rm: () => ['Permission denied. My projects are staying right here.'],
     clear: () => { term.innerHTML = ''; return null; }
